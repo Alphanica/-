@@ -1,0 +1,266 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 介绍卡片 */
+.intro-card {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.intro-icon {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+  flex-shrink: 0;
+}
+
+.iconfont {
+  font-size: 48rpx;
+}
+
+.intro-content {
+  flex: 1;
+}
+
+.intro-title {
+  display: block;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.intro-desc {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+/* 操作卡片 */
+.action-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+}
+
+.action-btn:active {
+  background: #e8e8e8;
+}
+
+.btn-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+}
+
+.btn-icon.camera {
+  background: #e6f7ff;
+}
+
+.btn-icon.album {
+  background: #f6ffed;
+}
+
+.btn-text {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.btn-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 最近记录卡片 */
+.recent-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.view-all {
+  font-size: 26rpx;
+  color: #1890ff;
+}
+
+.record-list {
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-info {
+  flex: 1;
+}
+
+.record-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.record-sn {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-meta {
+  display: flex;
+  align-items: center;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.record-arrow {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+/* 功能说明卡片 */
+.feature-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.feature-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.feature-num {
+  width: 36rpx;
+  height: 36rpx;
+  background: #1890ff;
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.feature-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 加载遮罩 */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 60rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}

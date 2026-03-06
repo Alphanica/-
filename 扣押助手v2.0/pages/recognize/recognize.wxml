@@ -1,0 +1,215 @@
+<view class="container">
+  <!-- 预览图片 -->
+  <view class="preview-section" wx:if="{{deviceInfo.imagePath}}">
+    <image 
+      class="preview-image" 
+      src="{{deviceInfo.imagePath}}" 
+      mode="aspectFill"
+      bindtap="previewImage"
+    />
+    <view class="image-actions" wx:if="{{!readonly}}">
+      <text class="action-text" bindtap="retakePhoto">重新拍摄</text>
+    </view>
+  </view>
+  
+  <!-- OCR原文（可展开查看） -->
+  <view class="ocr-text-card" wx:if="{{deviceInfo.ocrText && !readonly}}">
+    <view class="ocr-header" bindtap="toggleOCRText">
+      <text class="ocr-title">识别原文 {{showOCRText ? '▼' : '▶'}}</text>
+      <text class="ocr-hint">点击查看识别的原始文本</text>
+    </view>
+    <view class="ocr-content" wx:if="{{showOCRText}}">
+      <text class="ocr-text">{{deviceInfo.ocrText}}</text>
+    </view>
+  </view>
+  
+  <!-- 表单区域 -->
+  <view class="form-card">
+    <view class="card-header">
+      <text class="card-title">设备信息</text>
+      <text class="card-subtitle" wx:if="{{!readonly}}">请核对并补充信息</text>
+    </view>
+    
+    <view class="form-content">
+      <!-- 设备名称 -->
+      <view class="form-item">
+        <text class="form-label required">设备名称</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.deviceName}}"
+          data-field="deviceName"
+          bindinput="onInputChange"
+          placeholder="如：iPhone 14 Pro"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 型号 -->
+      <view class="form-item">
+        <text class="form-label">型号</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.model}}"
+          data-field="model"
+          bindinput="onInputChange"
+          placeholder="如：A2894"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 序列号 -->
+      <view class="form-item">
+        <text class="form-label required">序列号</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.serialNumber}}"
+          data-field="serialNumber"
+          bindinput="onInputChange"
+          placeholder="请输入序列号"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- IMEI -->
+      <view class="form-item">
+        <text class="form-label">IMEI</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.imei}}"
+          data-field="imei"
+          bindinput="onInputChange"
+          placeholder="请输入IMEI号（15位数字）"
+          disabled="{{readonly}}"
+          type="number"
+          maxlength="15"
+        />
+      </view>
+      
+      <!-- MEID -->
+      <view class="form-item">
+        <text class="form-label">MEID</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.meid}}"
+          data-field="meid"
+          bindinput="onInputChange"
+          placeholder="请输入MEID号"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 系统版本 -->
+      <view class="form-item">
+        <text class="form-label">系统版本</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.systemVersion}}"
+          data-field="systemVersion"
+          bindinput="onInputChange"
+          placeholder="如：iOS 17.1"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 存储容量 -->
+      <view class="form-item">
+        <text class="form-label">存储容量</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.storage}}"
+          data-field="storage"
+          bindinput="onInputChange"
+          placeholder="如：256GB"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 颜色 -->
+      <view class="form-item">
+        <text class="form-label">颜色</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.color}}"
+          data-field="color"
+          bindinput="onInputChange"
+          placeholder="如：深空黑色"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 持有人 -->
+      <view class="form-item">
+        <text class="form-label required">持有人</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.owner}}"
+          data-field="owner"
+          bindinput="onInputChange"
+          placeholder="请输入持有人姓名"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 扣押时间 -->
+      <view class="form-item">
+        <text class="form-label required">扣押时间</text>
+        <picker 
+          mode="multiSelector" 
+          range="{{dateTimeRange}}"
+          value="{{dateTimeIndex}}"
+          bindchange="onDateTimeChange"
+          bindcolumnchange="onDateTimeColumnChange"
+          disabled="{{readonly}}"
+        >
+          <view class="form-picker {{deviceInfo.seizureTime ? '' : 'placeholder'}}">
+            {{deviceInfo.seizureTime || '请选择扣押时间'}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 扣押地点 -->
+      <view class="form-item">
+        <text class="form-label">扣押地点</text>
+        <input 
+          class="form-input" 
+          value="{{deviceInfo.seizureLocation}}"
+          data-field="seizureLocation"
+          bindinput="onInputChange"
+          placeholder="请输入扣押地点"
+          disabled="{{readonly}}"
+        />
+      </view>
+      
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea 
+          class="form-textarea" 
+          value="{{deviceInfo.remarks}}"
+          data-field="remarks"
+          bindinput="onTextareaChange"
+          placeholder="请输入备注信息"
+          disabled="{{readonly}}"
+        />
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部按钮 -->
+  <view class="footer-actions" wx:if="{{!readonly}}">
+    <button class="btn-secondary" bindtap="saveDraft">保存草稿</button>
+    <button class="btn-primary" bindtap="submitRecord">提交记录</button>
+  </view>
+  
+  <view class="footer-actions single" wx:else>
+    <button class="btn-primary" bindtap="exportExcel">导出Excel</button>
+  </view>
+  
+  <!-- 加载遮罩 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+  </view>
+</view>

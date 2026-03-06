@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        placeholder="搜索设备名称、序列号、持有人"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <text class="clear-icon" wx:if="{{searchKeyword}}" bindtap="clearSearch">×</text>
+    </view>
+  </view>
+  
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-num">{{totalCount}}</text>
+      <text class="stat-label">总记录</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{todayCount}}</text>
+      <text class="stat-label">今日新增</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{selectedCount}}</text>
+      <text class="stat-label">已选择</text>
+    </view>
+  </view>
+  
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{records.length > 0}}">
+    <view class="list-header">
+      <text class="list-title">扣押记录</text>
+      <view class="list-actions">
+        <text class="action-btn" bindtap="selectAll">{{isAllSelected ? '取消全选' : '全选'}}</text>
+      </view>
+    </view>
+    
+    <view 
+      class="record-item {{item.selected ? 'selected' : ''}}" 
+      wx:for="{{records}}" 
+      wx:key="id"
+      bindtap="viewRecord"
+      data-record="{{item}}"
+      bindlongpress="toggleSelect"
+      data-index="{{index}}"
+    >
+      <!-- 选择框 -->
+      <view class="select-box" catchtap="toggleSelect" data-index="{{index}}">
+        <view class="checkbox {{item.selected ? 'checked' : ''}}">
+          <text wx:if="{{item.selected}}">✓</text>
+        </view>
+      </view>
+      
+      <!-- 记录内容 -->
+      <view class="record-content">
+        <view class="record-main">
+          <view class="record-header">
+            <text class="record-name">{{item.deviceName || '未命名设备'}}</text>
+          </view>
+          <view class="record-info">
+            <text class="info-item">SN: {{item.serialNumber || '-'}}</text>
+            <text class="info-item" wx:if="{{item.imei}}">IMEI: {{item.imei}}</text>
+          </view>
+          <view class="record-footer">
+            <text class="record-owner">持有人: {{item.owner || '-'}}</text>
+            <text class="record-time">{{formatTime(item.createTime)}}</text>
+          </view>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="record-actions" catchtap="stopPropagation">
+          <text class="action-icon export" bindtap="exportSingle" data-record="{{item}}">📊</text>
+          <text class="action-icon delete" bindtap="deleteRecord" data-record="{{item}}" data-index="{{index}}">🗑️</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text class="load-text" bindtap="loadMore">加载更多</text>
+    </view>
+    <view class="no-more" wx:elif="{{records.length > 10}}">
+      <text class="load-text">没有更多了</text>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📋</view>
+    <text class="empty-title">暂无记录</text>
+    <text class="empty-desc">点击首页拍照按钮开始记录</text>
+    <button class="btn-primary" bindtap="goToHome">去拍照</button>
+  </view>
+  
+  <!-- 批量操作栏 -->
+  <view class="batch-bar" wx:if="{{selectedCount > 0}}">
+    <text class="batch-info">已选择 {{selectedCount}} 项</text>
+    <view class="batch-actions">
+      <text class="batch-btn" bindtap="batchExport">导出Excel</text>
+      <text class="batch-btn delete" bindtap="batchDelete">删除</text>
+    </view>
+  </view>
+</view>
